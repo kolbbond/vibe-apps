@@ -40,10 +40,10 @@ distributed under GPL-2.0-or-later; the source is MIT. See
 ## Build from source (Linux)
 
 vibe-apps builds against a `vibe` checkout next to it, at the engine release this
-version of the apps was built with (`v0.002.5`):
+version of the apps was built with (`v0.002.6`):
 
 ```bash
-git clone --branch v0.002.5 --recurse-submodules https://github.com/kolbbond/vibe.git
+git clone --branch v0.002.6 --recurse-submodules https://github.com/kolbbond/vibe.git
 git clone https://github.com/kolbbond/vibe-apps.git
 make -C vibe deps          # third-party libraries (slow, once)
 cd vibe-apps
