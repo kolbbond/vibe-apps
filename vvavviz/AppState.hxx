@@ -113,6 +113,7 @@ struct AppState {
     bool mute = false;               // file playback: analyze the track but play silence
     std::string screenshot_path = "";
     int screenshot_frames = 300;
+    std::string record_dir = "";   // --record: write every frame up to screenshot_frames here
     bool quit_requested = false;
 
     // Audio data storage for file playback

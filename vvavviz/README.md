@@ -18,7 +18,9 @@ Audio Devices* and pick the "Monitor of …" input.
 
 Flags: `-i` live input, `-d N` input device, `-l` list devices, `--plasma`,
 `--preset NAME|PATH`, `--mute` (analyze a file but play silence),
-`--screenshot out.ppm --frames N` (writes frame N before the ImGui pass, then quits).
+`--screenshot out.ppm --frames N` (writes frame N before the ImGui pass, then quits),
+`--record DIR --frames N` (writes frames 1..N as `DIR/frame_NNNNN.ppm`, then quits and prints the
+frame rate; `docs/make-hero-gif.sh` turns that into the README GIF).
 
 ## Music Browser
 
