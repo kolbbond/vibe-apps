@@ -8,13 +8,22 @@ Apps built on the [vibe](https://github.com/kolbbond/vibe) engine.
 > The latest release is the final one; it builds and its tests pass, but
 > issues and pull requests may not get a response.
 
-![vvavviz: waveform waterfall, flat plasma (lava), terrain and planet (neon)](docs/vvavviz.png)
+![vvavviz: the fluid plasma in terrain view (neon preset), driven by a track](docs/vvavviz.gif)
+
+<sub>Music: "Hit and Run" by section31 (<a href="https://opengameart.org/content/hit-and-run">OpenGameArt</a>, CC0).
+Regenerate with <code>docs/make-hero-gif.sh</code>.</sub>
 
 - **vvavviz**: a music visualizer. Point it at a track or at live audio and it
   draws spectra, pitch and a music-driven fluid "plasma". See
   [vvavviz/README.md](vvavviz/README.md).
 - **vibe-launcher**: a full-screen launcher for the vibe apps and games in a
   build's `games.json`, on the desk or on a TV (Hyprland).
+
+## Modes
+
+Waveform waterfall, flat plasma (lava), terrain and planet (neon):
+
+![vvavviz: waveform waterfall, flat plasma (lava), terrain and planet (neon)](docs/vvavviz.png)
 
 ## Download
 

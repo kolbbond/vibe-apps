@@ -421,34 +421,59 @@ static void draw_waveform_and_fft(VisualizerState& vs, AppState* state, int samp
     vs.time_window_ms = vs.fft_view.time_window_ms;
 }
 
-// --screenshot: write what is drawn so far (before the ImGui pass) as a PPM, then quit
-static void take_screenshot_if_due(AppState* state) {
-    static int frame = 0;
-    if (state->screenshot_path.empty() || ++frame != state->screenshot_frames) return;
+// write what is drawn so far (before the ImGui pass) as a binary PPM
+static bool write_framebuffer_ppm(const std::string& path) {
     const ImVec2 display = ImGui::GetIO().DisplaySize;
     const Magnum::Range2Di rect{{}, {static_cast<int>(display.x), static_cast<int>(display.y)}};
     Magnum::Image2D image = Magnum::GL::defaultFramebuffer.read(rect, {Magnum::PixelFormat::RGBA8Unorm});
-    std::FILE* out = std::fopen(state->screenshot_path.c_str(), "wb");
-    if (out) {
-        const int w = image.size().x();
-        const int h = image.size().y();
-        std::fprintf(out, "P6\n%d %d\n255\n", w, h);
-        const auto pixels = image.pixels<Magnum::Color4ub>();
-        std::vector<unsigned char> row(static_cast<std::size_t>(w) * 3);
-        for (int y = h - 1; y >= 0; --y) { // GL rows are bottom-up
-            for (int x = 0; x < w; ++x) {
-                const Magnum::Color4ub c = pixels[static_cast<std::size_t>(y)][static_cast<std::size_t>(x)];
-                row[static_cast<std::size_t>(x) * 3 + 0] = c.r();
-                row[static_cast<std::size_t>(x) * 3 + 1] = c.g();
-                row[static_cast<std::size_t>(x) * 3 + 2] = c.b();
-            }
-            std::fwrite(row.data(), 1, row.size(), out);
+    std::FILE* out = std::fopen(path.c_str(), "wb");
+    if (!out) return false;
+    const int w = image.size().x();
+    const int h = image.size().y();
+    std::fprintf(out, "P6\n%d %d\n255\n", w, h);
+    const auto pixels = image.pixels<Magnum::Color4ub>();
+    std::vector<unsigned char> row(static_cast<std::size_t>(w) * 3);
+    for (int y = h - 1; y >= 0; --y) { // GL rows are bottom-up
+        for (int x = 0; x < w; ++x) {
+            const Magnum::Color4ub c = pixels[static_cast<std::size_t>(y)][static_cast<std::size_t>(x)];
+            row[static_cast<std::size_t>(x) * 3 + 0] = c.r();
+            row[static_cast<std::size_t>(x) * 3 + 1] = c.g();
+            row[static_cast<std::size_t>(x) * 3 + 2] = c.b();
         }
-        std::fclose(out);
-        std::printf("screenshot: wrote %s (%dx%d)\n", state->screenshot_path.c_str(), w, h);
-    } else {
-        std::printf("screenshot: cannot open %s\n", state->screenshot_path.c_str());
+        std::fwrite(row.data(), 1, row.size(), out);
     }
+    std::fclose(out);
+    return true;
+}
+
+// --screenshot: write frame N as a PPM, then quit
+// --record: write every frame 1..N as DIR/frame_NNNNN.ppm, then quit (and print the frame rate achieved)
+static void take_screenshot_if_due(AppState* state) {
+    static int frame = 0;
+    static std::chrono::steady_clock::time_point record_start;
+    if (!state->record_dir.empty()) {
+        if (++frame == 1) record_start = std::chrono::steady_clock::now();
+        char name[32];
+        std::snprintf(name, sizeof(name), "frame_%05d.ppm", frame);
+        const std::string path = state->record_dir + "/" + name;
+        if (!write_framebuffer_ppm(path)) {
+            std::printf("record: cannot write %s\n", path.c_str());
+            state->quit_requested = true;
+            return;
+        }
+        if (frame >= state->screenshot_frames) {
+            const double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - record_start).count();
+            std::printf("record: wrote %d frames to %s in %.2f s (%.2f fps)\n", frame, state->record_dir.c_str(), secs,
+                        secs > 0 ? (frame - 1) / secs : 0.0);
+            state->quit_requested = true;
+        }
+        return;
+    }
+    if (state->screenshot_path.empty() || ++frame != state->screenshot_frames) return;
+    if (write_framebuffer_ppm(state->screenshot_path))
+        std::printf("screenshot: wrote %s\n", state->screenshot_path.c_str());
+    else
+        std::printf("screenshot: cannot open %s\n", state->screenshot_path.c_str());
     state->quit_requested = true;
 }
 

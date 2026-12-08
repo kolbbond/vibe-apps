@@ -55,7 +55,8 @@ int main(int argc, char** argv) {
     TCLAP::ValueArg<std::string> display_arg("", "display", "Plasma display: flat, terrain or planet", false, "", "mode", cmd);
     TCLAP::SwitchArg mute_arg("", "mute", "File playback: analyze the track but play silence", cmd, false);
     TCLAP::ValueArg<std::string> screenshot_arg("", "screenshot", "Write frame N (before the ImGui pass) to this .ppm and quit", false, "", "file.ppm", cmd);
-    TCLAP::ValueArg<int> frames_arg("", "frames", "Frame number for --screenshot", false, 300, "n", cmd);
+    TCLAP::ValueArg<std::string> record_arg("", "record", "Write frames 1..N (before the ImGui pass) as DIR/frame_NNNNN.ppm and quit", false, "", "dir", cmd);
+    TCLAP::ValueArg<int> frames_arg("", "frames", "Frame number for --screenshot, frame count for --record", false, 300, "n", cmd);
 
     cmd.parse(argc, argv);
 
@@ -149,6 +150,8 @@ int main(int argc, char** argv) {
     state.mute = mute_arg.getValue();
     state.screenshot_path = screenshot_arg.getValue();
     state.screenshot_frames = std::max(1, frames_arg.getValue());
+    state.record_dir = record_arg.getValue();
+    if (!state.record_dir.empty()) fs::create_directories(state.record_dir);
 
     SoundIo* soundio = lsio->get_soundio();
 
