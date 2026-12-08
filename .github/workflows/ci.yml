@@ -5,10 +5,15 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      vibe_ref:
+        description: 'vibe engine ref to build against (default: the pinned tag below)'
+        required: false
+        default: ''
 
 env:
   # the vibe engine release these apps build against (keep in sync with README.md)
-  VIBE_REF: v0.002.5
+  VIBE_REF: ${{ inputs.vibe_ref || 'v0.002.6' }}
 
 jobs:
   linux:
