@@ -26,8 +26,6 @@ jobs:
           ref: ${{ env.VIBE_REF }}
           submodules: recursive
           path: vibe
-          # while kolbbond/vibe is private, set a read-only token as VIBE_REPO_TOKEN
-          token: ${{ secrets.VIBE_REPO_TOKEN || github.token }}
 
       - name: Install system packages
         run: |

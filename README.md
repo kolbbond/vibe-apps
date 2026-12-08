@@ -4,6 +4,10 @@
 
 Apps built on the [vibe](https://github.com/kolbbond/vibe) engine.
 
+> **Status: legacy.** vibe-apps is finished and no longer actively developed.
+> The latest release is the final one; it builds and its tests pass, but
+> issues and pull requests may not get a response.
+
 ![vvavviz: waveform waterfall, flat plasma (lava), terrain and planet (neon)](docs/vvavviz.png)
 
 - **vvavviz**: a music visualizer. Point it at a track or at live audio and it
@@ -12,9 +16,19 @@ Apps built on the [vibe](https://github.com/kolbbond/vibe) engine.
 - **vibe-launcher**: a full-screen launcher for the vibe apps and games in a
   build's `games.json`, on the desk or on a TV (Hyprland).
 
-## Build from source (Linux)
+## Download
 
-There are no prebuilt downloads yet, so build from source as described below.
+Prebuilt packages are on the [Releases](https://github.com/kolbbond/vibe-apps/releases) page:
+
+- **Linux**: the `.AppImage` runs on its own (`chmod +x`, then run it; needs glibc 2.39+,
+  e.g. Ubuntu 24.04 or newer). The `.tar.gz` needs SDL2, FFmpeg, Boost and FFTW from your distro.
+- **Windows**: the installer `.exe`, or unzip the `.zip` and run `bin\vvavviz.exe`.
+
+The packages bundle GPL libraries (FFTW, and FFmpeg's codecs on Linux), so they are
+distributed under GPL-2.0-or-later; the source is MIT. See
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## Build from source (Linux)
 
 vibe-apps builds against a `vibe` checkout next to it, at the engine release this
 version of the apps was built with (`v0.002.5`):
@@ -43,4 +57,5 @@ cmake --build build
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+The source is MIT, see [LICENSE](LICENSE). Prebuilt packages: see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
